@@ -5,7 +5,6 @@
 /wp-admin/
 /wp-includes/
 /*.php
-!/wp-config-ddev.php
 /license.txt
 /readme.html
 /wp-config-sample.php
@@ -13,7 +12,10 @@
 # --- Secrets / host config ---
 /wp-config.php
 /.htaccess
+/.htaccess.bk
 /.user.ini
+/.user.ini.live
+/wp-content/*.live
 /php.ini
 /.wp-toolkit-ignore
 /.well-known/
@@ -32,6 +34,7 @@
 
 # --- Caches, logs, temp ---
 /wp-content/cache/
+/wp-content/litespeed/
 /wp-content/upgrade/
 /wp-content/upgrade-temp-backup/
 /wp-content/wphb-logs/

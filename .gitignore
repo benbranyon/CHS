@@ -44,6 +44,9 @@ error_log
 /wp-content/plugins/*
 # To track a custom plugin later, add: !/wp-content/plugins/my-plugin/
 
+# --- Third-party themes ---
+/wp-content/themes/hello-elementor/
+
 # --- Database dumps ---
 *.sql
 *.sql.gz

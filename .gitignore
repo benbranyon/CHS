@@ -50,6 +50,7 @@ error_log
 # --- Database dumps ---
 *.sql
 *.sql.gz
+*.zip
 
 # --- OS / editor / FTP leftovers ---
 .DS_Store

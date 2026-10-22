@@ -1,0 +1,56 @@
+# Track only custom code: themes and mu-plugins.
+# WordPress core is installed with `wp core download`, not committed.
+
+# --- WordPress core ---
+/wp-admin/
+/wp-includes/
+/*.php
+!/wp-config-ddev.php
+/license.txt
+/readme.html
+/wp-config-sample.php
+
+# --- Secrets / host config ---
+/wp-config.php
+/.htaccess
+/.user.ini
+/php.ini
+/.wp-toolkit-ignore
+/.well-known/
+.env
+
+# --- Uploads (too large; kept outside git) ---
+/wp-content/uploads/
+
+# --- Generated drop-ins (LiteSpeed, Really Simple Security) ---
+/wp-content/advanced-cache.php
+/wp-content/object-cache.php
+/wp-content/firewall.php
+/wp-content/advanced-headers.php
+/wp-content/advanced-headers-test.php
+/wp-content/.litespeed_conf.php
+
+# --- Caches, logs, temp ---
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+/wp-content/wphb-logs/
+/wp-content/updraft/
+/wp-content/languages/
+*.log
+error_log
+
+# --- Third-party plugins (live on the server, not in git) ---
+/wp-content/plugins/*
+# To track a custom plugin later, add: !/wp-content/plugins/my-plugin/
+
+# --- Database dumps ---
+*.sql
+*.sql.gz
+
+# --- OS / editor / FTP leftovers ---
+.DS_Store
+.listing
+.idea/
+.vscode/
+node_modules/

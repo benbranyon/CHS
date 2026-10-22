@@ -49,6 +49,10 @@ error_log
 
 # --- Third-party themes ---
 /wp-content/themes/hello-elementor/
+/wp-content/themes/ollie/
+
+# --- Local notes ---
+/docs/
 
 # --- Database dumps ---
 *.sql

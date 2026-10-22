@@ -1,0 +1,17 @@
+/*
+Theme Name: Calaveras Humane Society
+Description: Child theme of Ollie for the Calaveras Humane Society site.
+Author: Ben Branyon
+Template: ollie
+Version: 0.1.0
+Requires at least: 6.9
+Requires PHP: 8.2
+License: GNU General Public License v3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Text Domain: calaveras-humane
+*/
+
+/*
+ * Prefer theme.json for colors, fonts and spacing.
+ * Use this file only for styles theme.json can't express.
+ */

@@ -45,7 +45,6 @@ error_log
 
 # --- Third-party plugins (live on the server, not in git) ---
 /wp-content/plugins/*
-# To track a custom plugin later, add: !/wp-content/plugins/my-plugin/
 
 # --- Third-party themes ---
 /wp-content/themes/hello-elementor/

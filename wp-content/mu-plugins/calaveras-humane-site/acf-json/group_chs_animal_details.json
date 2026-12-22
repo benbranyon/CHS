@@ -1,0 +1,264 @@
+{
+    "key": "group_chs_animal_details",
+    "title": "Animal Details",
+    "fields": [
+        {
+            "key": "field_chs_animal_sex",
+            "label": "Sex",
+            "name": "sex",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "male": "Male",
+                "female": "Female",
+                "mixed": "Males and females"
+            },
+            "default_value": false,
+            "return_format": "label",
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 1,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_chs_animal_age_group",
+            "label": "Age group",
+            "name": "age_group",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "baby": "Baby (puppy or kitten)",
+                "young": "Young",
+                "adult": "Adult",
+                "senior": "Senior"
+            },
+            "default_value": false,
+            "return_format": "label",
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 1,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_chs_animal_birth_date",
+            "label": "Birth date",
+            "name": "birth_date",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "As exact as you know, e.g. 2024, April 2026 or April 12, 2026.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_chs_animal_breed",
+            "label": "Breed",
+            "name": "breed",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "e.g. Labrador mix, or Domestic for most cats.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_chs_animal_coat",
+            "label": "Coat",
+            "name": "coat",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "short": "Short hair",
+                "medium": "Medium length",
+                "long": "Long hair"
+            },
+            "default_value": false,
+            "return_format": "label",
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 1,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_chs_animal_color",
+            "label": "Color",
+            "name": "color",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "e.g. Black and tan, Brown tabby.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_chs_animal_special_considerations",
+            "label": "Special considerations",
+            "name": "special_considerations",
+            "aria-label": "",
+            "type": "checkbox",
+            "instructions": "Optional. Shown on the animal's page. Use the last option to add your own.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "Best with no dogs": "Best with no dogs",
+                "Best with no cats": "Best with no cats",
+                "Best with no small children": "Best with no small children",
+                "Best as the only pet": "Best as the only pet",
+                "Quiet home": "Quiet home",
+                "Indoors only": "Indoors only",
+                "Good with children": "Good with children",
+                "Enjoys the company of other cats": "Enjoys the company of other cats",
+                "Would love a dog friend": "Would love a dog friend",
+                "Consider adopting a pair": "Consider adopting a pair",
+                "Must be adopted together": "Must be adopted together",
+                "Cannot be adopted together": "Cannot be adopted together",
+                "Requires regular grooming": "Requires regular grooming",
+                "Special diet": "Special diet",
+                "Special needs": "Special needs",
+                "Blind": "Blind",
+                "Deaf": "Deaf",
+                "Three-legged": "Three-legged",
+                "Adoption fee sponsored": "Adoption fee sponsored"
+            },
+            "default_value": [],
+            "return_format": "value",
+            "allow_custom": 1,
+            "allow_in_bindings": 1,
+            "layout": "horizontal",
+            "toggle": 0,
+            "save_custom": 0,
+            "custom_choice_button_text": "Add another"
+        },
+        {
+            "key": "field_chs_animal_in_foster",
+            "label": "In a foster home",
+            "name": "in_foster",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Turn on if the animal is with a foster family instead of at the shelter.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_chs_animal_adoption_date",
+            "label": "Adoption date",
+            "name": "adoption_date",
+            "aria-label": "",
+            "type": "date_picker",
+            "instructions": "Fill this in when you set the status to Adopted.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "F j, Y",
+            "return_format": "F j, Y",
+            "first_day": 0,
+            "allow_in_bindings": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "dog"
+            }
+        ],
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "cat"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Details for dogs and cats.",
+    "show_in_rest": 0,
+    "modified": 1797975785
+}

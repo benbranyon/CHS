@@ -25,7 +25,7 @@ Field groups are built in the ACF admin (**ACF → Field Groups**). ACF saves ea
 
 New animals get the Available status unless another one is picked.
 
-Planned ACF field group, Animal Details, on both: `sex`, `age_group`, `birth_date`, `breed`, `coat`, `color`, `special_considerations`, `in_foster`, `intake_id`, `sponsor`, `adoption_date`, `private_notes`.
+ACF field group: Animal Details, on both: `sex`, `age_group`, `birth_date`, `breed`, `coat`, `color`, `special_considerations`, `in_foster`, `adoption_date`.
 
 Photos: the featured image is the main photo. Extra photos go in a Gallery block in the post content. No ACF Pro needed.
 

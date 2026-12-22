@@ -2,25 +2,30 @@
 
 Holds the site's content structure, so it doesn't depend on the theme.
 
-It's a **must-use plugin**, so it's always on and can't be deactivated from wp-admin. WordPress doesn't load must-use plugins from subfolders, so `mu-plugins/load-calaveras-humane-site.php` loads it. When deploying, copy both the folder and the loader file. It needs ACF active. Nothing enforces that, so leave ACF on.
+It's a **must-use plugin**, so it's always on and can't be deactivated from wp-admin. WordPress doesn't load must-use plugins from subfolders, so `mu-plugins/load-calaveras-humane-site.php` loads it. When deploying, copy both the folder and the loader file. The post types and taxonomy work on their own; the animal fields need ACF active.
 
-## ACF local JSON
+## Post types and taxonomy
 
-Post types, taxonomies and field groups are built in the ACF admin (**ACF → Post Types / Taxonomies / Field Groups**). ACF saves each one as a `.json` file in `acf-json/`. Commit those files.
+Registered in `inc/content-types.php`, not in the ACF admin. After changing a slug, URL or default status there, raise `CONTENT_TYPES_VERSION` so permalinks refresh.
 
-- **Editing:** change things in the ACF admin as usual. The JSON file updates on save.
-- **On another environment** (staging, live): after deploying, ACF loads the definitions from JSON. If it shows **Sync available**, click it to bring the database copy in line with the file.
+## ACF field groups
+
+Field groups are built in the ACF admin (**ACF → Field Groups**). ACF saves each one as a `.json` file in `acf-json/`. Commit those files.
+
+- **Editing:** change fields in the ACF admin as usual. The JSON file updates on save.
+- **On another environment** (staging, live): after deploying, ACF loads the fields from JSON. If it shows **Sync available**, click it to bring the database copy in line with the file.
 
 ## Content structure
 
-| Thing | Slug |
-|---|---|
-| Post type: Dogs | `dog` |
-| Post type: Cats | `cat` |
-| Taxonomy: Status (Available, Pending, Adopted), on both | `animal_status` |
-| Field group: Animal Details, on both | fields below |
+| Thing | Slug | URL |
+|---|---|---|
+| Post type: Dogs | `dog` | `/dogs/` |
+| Post type: Cats | `cat` | `/cats/` |
+| Taxonomy: Status (Available, Pending, Adopted), on both | `animal_status` | `/animal-status/adopted/` |
 
-Animal Details fields: `sex`, `age_group`, `birth_date`, `breed`, `coat`, `color`, `special_considerations`, `in_foster`, `intake_id`, `sponsor`, `adoption_date`, `private_notes`.
+New animals get the Available status unless another one is picked.
+
+Planned ACF field group, Animal Details, on both: `sex`, `age_group`, `birth_date`, `breed`, `coat`, `color`, `special_considerations`, `in_foster`, `intake_id`, `sponsor`, `adoption_date`, `private_notes`.
 
 Photos: the featured image is the main photo. Extra photos go in a Gallery block in the post content. No ACF Pro needed.
 

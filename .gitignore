@@ -47,8 +47,9 @@ error_log
 /wp-content/plugins/*
 
 # --- Third-party themes ---
-/wp-content/themes/hello-elementor/
-/wp-content/themes/ollie/
+/wp-content/themes/*
+!/wp-content/themes/calaveras-humane/
+!/wp-content/themes/index.php
 
 # --- Local notes ---
 /docs/

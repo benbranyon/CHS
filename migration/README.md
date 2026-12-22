@@ -1,0 +1,44 @@
+# Migration
+
+One-time scripts that move content from the old site into the new structure. Not needed on the live server. Don't deploy this folder.
+
+## Animals
+
+Turns old animal posts into Dogs and Cats. It reads a separate copy of the old site's database, so the new site's own content, menus and settings stay put.
+
+**1. Load the latest export of the old site** (this only replaces the `legacy` copy)
+
+```bash
+ddev import-db --database=legacy --file=your-export.sql.zip
+```
+
+If the export is newer than your local `uploads` folder, copy the newer photos over from the live site too.
+
+**2. See what would happen.** Nothing is changed.
+
+```bash
+ddev wp --require=migration/animals.php chs migrate-animals --report=docs/animals-report.csv
+```
+
+**3. Run it**
+
+```bash
+ddev snapshot
+ddev wp --require=migration/animals.php chs migrate-animals --run --report=docs/animals-report.csv
+```
+
+### Running it again
+
+- **New** animals are added.
+- **Changed** animals are updated, for example from Available to Adopted.
+- Animals **edited on the new site** are never overwritten. If the old post changed too, it's reported as a conflict.
+- Animals in the trash on the new site stay there.
+- Animals removed from the old site are reported, not deleted.
+
+After changing the script itself, add `--refresh` to rebuild animals that haven't been edited by hand.
+
+### Posts it can't work out
+
+Anything without a clear species or status is reported as "needs a decision" and skipped. Add the answer to `overrides.php` and run it again.
+
+Drafts on the old site aren't migrated.

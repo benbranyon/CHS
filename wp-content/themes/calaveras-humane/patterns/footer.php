@@ -9,13 +9,13 @@
 
 $uploads = wp_get_upload_dir()['baseurl'];
 ?>
-<!-- wp:group {"metadata":{"name":"Footer"},"align":"full","className":"chs-footer","style":{"spacing":{"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|large","right":"var:preset|spacing|medium","left":"var:preset|spacing|medium"},"margin":{"top":"0px"},"blockGap":"var:preset|spacing|large"}},"backgroundColor":"tertiary","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull chs-footer has-tertiary-background-color has-background" style="margin-top:0px;padding-top:var(--wp--preset--spacing--x-large);padding-right:var(--wp--preset--spacing--medium);padding-bottom:var(--wp--preset--spacing--large);padding-left:var(--wp--preset--spacing--medium)">
+<!-- wp:group {"metadata":{"name":"Footer"},"align":"full","className":"chs-footer","style":{"spacing":{"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|large","right":"var:preset|spacing|medium","left":"var:preset|spacing|medium"},"margin":{"top":"0px"},"blockGap":"var:preset|spacing|large"},"elements":{"link":{"color":{"text":"var:preset|color|base"},":hover":{"color":{"text":"var:preset|color|orange-light"}}}}},"backgroundColor":"primary-alt-accent","textColor":"base","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull chs-footer has-base-color has-primary-alt-accent-background-color has-text-color has-background has-link-color" style="margin-top:0px;padding-top:var(--wp--preset--spacing--x-large);padding-right:var(--wp--preset--spacing--medium);padding-bottom:var(--wp--preset--spacing--large);padding-left:var(--wp--preset--spacing--medium)">
 <!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|large","left":"var:preset|spacing|large"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:site-logo {"width":150,"shouldSyncIcon":false} /-->
 
-<!-- wp:social-links {"iconColor":"base","iconColorValue":"#ffffff","iconBackgroundColor":"primary","iconBackgroundColorValue":"#1C757B"} -->
+<!-- wp:social-links {"iconColor":"primary-alt-accent","iconColorValue":"#0F3B40","iconBackgroundColor":"base","iconBackgroundColorValue":"#ffffff"} -->
 <ul class="wp-block-social-links has-icon-color has-icon-background-color"><!-- wp:social-link {"url":"https://www.facebook.com/CalaverasHumaneSociety/","service":"facebook"} /-->
 
 <!-- wp:social-link {"url":"https://www.instagram.com/calaverashumanesociety/","service":"instagram"} /--></ul>
@@ -74,13 +74,13 @@ $uploads = wp_get_upload_dir()['baseurl'];
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|medium"},"blockGap":"var:preset|spacing|small"},"border":{"top":{"color":"var:preset|color|border-light","width":"1px"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide" style="border-top-color:var(--wp--preset--color--border-light);border-top-width:1px;padding-top:var(--wp--preset--spacing--medium)"><!-- wp:paragraph {"textColor":"secondary","fontSize":"x-small"} -->
-<p class="has-secondary-color has-text-color has-x-small-font-size">Calaveras Humane Society is a 501(c)(3) organization (Tax ID # 94-2581703). All donations are tax deductible to the fullest extent allowed by law.</p>
+<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|medium"},"blockGap":"var:preset|spacing|small"},"border":{"top":{"color":"var:preset|color|border-dark","width":"1px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide" style="border-top-color:var(--wp--preset--color--border-dark);border-top-width:1px;padding-top:var(--wp--preset--spacing--medium)"><!-- wp:paragraph {"textColor":"main-accent","fontSize":"x-small"} -->
+<p class="has-main-accent-color has-text-color has-x-small-font-size">Calaveras Humane Society is a 501(c)(3) organization (Tax ID # 94-2581703). All donations are tax deductible to the fullest extent allowed by law.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"textColor":"secondary","fontSize":"x-small"} -->
-<p class="has-secondary-color has-text-color has-x-small-font-size">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Calaveras Humane Society &middot; <a href="<?php echo esc_url( home_url( '/calaveras-humane-society-site-map/' ) ); ?>">Site map</a></p>
+<!-- wp:paragraph {"textColor":"main-accent","fontSize":"x-small"} -->
+<p class="has-main-accent-color has-text-color has-x-small-font-size">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Calaveras Humane Society &middot; <a href="<?php echo esc_url( home_url( '/calaveras-humane-society-site-map/' ) ); ?>">Site map</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 </div>

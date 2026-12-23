@@ -1,0 +1,19 @@
+/* White cards for animals and news, with the photo running to the edges. */
+.chs-card {
+	height: 100%;
+	padding-bottom: 1.25rem;
+	overflow: hidden;
+	border-radius: 1.25rem;
+	background: var(--wp--preset--color--base);
+	box-shadow: 0 1px 2px rgb(15 59 64 / 8%), 0 8px 24px rgb(15 59 64 / 10%);
+}
+
+.chs-card > :not(.wp-block-post-featured-image, .wp-block-image) {
+	margin-right: 1.25rem;
+	margin-left: 1.25rem;
+}
+
+/* The card clips anything outside it, so draw the photo's focus outline inside. */
+.chs-card :is(.wp-block-post-featured-image, .wp-block-image) a:focus-visible {
+	outline-offset: -4px;
+}

@@ -6,9 +6,9 @@
  * Inserter: false
  */
 ?>
-<!-- wp:group {"className":"animal-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group animal-card">
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1","style":{"border":{"radius":"0.75rem"}}} /-->
+<!-- wp:group {"className":"animal-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group animal-card chs-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1"} /-->
 
 <!-- wp:chs/animal-status /-->
 

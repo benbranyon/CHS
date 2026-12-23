@@ -2,3 +2,15 @@
 .wp-block-button__link.has-orange-dark-background-color:hover {
 	background-color: #8f4104 !important; /* The preset color class uses !important. */
 }
+
+/* Keep Donate on one line on the smallest phones. */
+.chs-header .wp-block-button__link {
+	white-space: nowrap;
+}
+
+@media (max-width: 374px) {
+	.chs-header .wp-block-button__link {
+		padding-right: 1em;
+		padding-left: 1em;
+	}
+}

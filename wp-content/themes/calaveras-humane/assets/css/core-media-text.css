@@ -1,0 +1,62 @@
+/* Homepage top: text beside a photo that runs to the edge of the screen. */
+.chs-hero {
+	min-height: clamp(40rem, 42vw, 52rem);
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.chs-hero > .wp-block-media-text__content {
+	/* Lines the text up with the logo on wide screens. */
+	padding: var(--wp--preset--spacing--large);
+	padding-left: max(var(--wp--preset--spacing--medium), calc((100vw - var(--wp--style--global--wide-size)) / 2));
+}
+
+/* Size the headline to its column, so the name fits on one line. */
+.chs-hero > .wp-block-media-text__content {
+	container-type: inline-size;
+}
+
+.chs-hero h1 {
+	font-size: min(2.9rem, 7.4cqi) !important; /* The preset size class uses !important. */
+	text-wrap: balance;
+}
+
+/* Highlighted text in the headline goes below, smaller. */
+.chs-hero h1 mark {
+	display: block;
+	margin-top: 0.4em;
+	font-size: max(1rem, 0.55em);
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.chs-hero :focus-visible {
+	outline: 2px solid var(--wp--preset--color--base);
+	outline-offset: 2px;
+}
+
+.chs-hero .wp-block-buttons {
+	margin-top: var(--wp--preset--spacing--medium);
+}
+
+/* Tablets and phones: photo on top. */
+@media (max-width: 899px) {
+	.chs-hero {
+		grid-template-columns: 100% !important;
+		min-height: 0;
+	}
+
+	.chs-hero.has-media-on-the-right > .wp-block-media-text__media {
+		grid-column: 1;
+		grid-row: 1;
+		aspect-ratio: 4 / 3;
+		max-height: 28rem;
+		width: 100%;
+	}
+
+	.chs-hero.has-media-on-the-right > .wp-block-media-text__content {
+		grid-column: 1;
+		grid-row: 2;
+		padding: var(--wp--preset--spacing--large) var(--wp--preset--spacing--medium);
+	}
+}

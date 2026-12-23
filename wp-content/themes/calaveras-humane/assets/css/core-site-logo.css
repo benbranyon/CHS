@@ -1,11 +1,14 @@
-/* Separates the footer from pages that end in a tinted section. */
-.chs-footer {
-	border-top: 1px solid var(--wp--preset--color--border-light);
+/* The logo and award images have white backgrounds, so give them a tidy white tile. */
+.chs-footer img {
+	box-sizing: border-box;
+	padding: 0.5rem;
+	border-radius: 0.75rem;
+	background: var(--wp--preset--color--base);
 }
 
-/* The logo and award images have white backgrounds. This hides them on the footer's tint. */
-.chs-footer img {
-	mix-blend-mode: multiply;
+.chs-footer :focus-visible {
+	outline: 2px solid var(--wp--preset--color--base);
+	outline-offset: 2px;
 }
 
 /* Two columns on tablets, so the email address fits on one line. */

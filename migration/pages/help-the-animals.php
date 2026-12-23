@@ -46,9 +46,9 @@
 
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|x-large","right":"var:preset|spacing|medium","left":"var:preset|spacing|medium"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"},"backgroundColor":"tertiary"} -->
 <div class="wp-block-group alignfull has-tertiary-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--x-large);padding-right:var(--wp--preset--spacing--medium);padding-bottom:var(--wp--preset--spacing--x-large);padding-left:var(--wp--preset--spacing--medium)"><!-- wp:group {"align":"wide","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":54616,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/help-the-animals/make-a-donation/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/05/fp-menu-cash-dog-instagram-size-half-quality.jpg' ) ); ?>" alt="" class="wp-image-54616" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<div class="wp-block-group alignwide"><!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":54616,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/help-the-animals/make-a-donation/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/05/fp-menu-cash-dog-instagram-size-half-quality.jpg' ) ); ?>" alt="" class="wp-image-54616" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -56,9 +56,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":62006,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/help-the-animals/give-monthly/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2022/07/gethighDOGwebversion-1080x1052.png' ) ); ?>" alt="" class="wp-image-62006" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":62006,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/help-the-animals/give-monthly/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2022/07/gethighDOGwebversion-1080x1052.png' ) ); ?>" alt="" class="wp-image-62006" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -66,9 +66,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":47230,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/help-the-animals/car-donation/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/donate-car.jpg' ) ); ?>" alt="" class="wp-image-47230" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":47230,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/help-the-animals/car-donation/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/donate-car.jpg' ) ); ?>" alt="" class="wp-image-47230" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -76,9 +76,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":47265,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/help-the-animals/sponsor-a-foster-cat/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/sponsor-foster-pets.jpg' ) ); ?>" alt="" class="wp-image-47265" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":47265,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/help-the-animals/sponsor-a-foster-cat/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/sponsor-foster-pets.jpg' ) ); ?>" alt="" class="wp-image-47265" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -86,9 +86,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":47242,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/help-the-animals/small-blankets/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/donate-small-blankets.jpg' ) ); ?>" alt="" class="wp-image-47242" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":47242,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/help-the-animals/small-blankets/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/donate-small-blankets.jpg' ) ); ?>" alt="" class="wp-image-47242" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -96,9 +96,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":47301,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/help-the-animals/donate-at-no-cost-while-shopping/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/puzzle_pieces_shopping_partners.jpg' ) ); ?>" alt="" class="wp-image-47301" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":47301,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/help-the-animals/donate-at-no-cost-while-shopping/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/04/puzzle_pieces_shopping_partners.jpg' ) ); ?>" alt="" class="wp-image-47301" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->

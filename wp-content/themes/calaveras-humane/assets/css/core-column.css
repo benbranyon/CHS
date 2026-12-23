@@ -1,0 +1,4 @@
+/* Tinted panels. Blends the white background of cutout photos into the tint. */
+.chs-panel img {
+	mix-blend-mode: multiply;
+}

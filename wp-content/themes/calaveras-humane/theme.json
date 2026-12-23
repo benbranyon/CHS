@@ -68,6 +68,11 @@
 					"slug": "orange-dark",
 					"name": "Dark Orange",
 					"color": "#B85405"
+				},
+				{
+					"slug": "orange-light",
+					"name": "Light Orange",
+					"color": "#FFB374"
 				}
 			]
 		},
@@ -109,7 +114,26 @@
 					}
 				}
 			},
+			"heading": {
+				"typography": {
+					"letterSpacing": "-0.02em"
+				}
+			},
 			"button": {
+				"border": {
+					"radius": "100rem"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.8em",
+						"right": "1.5em",
+						"bottom": "0.8em",
+						"left": "1.5em"
+					}
+				},
+				"typography": {
+					"fontWeight": "600"
+				},
 				"color": {
 					"background": "var:preset|color|primary",
 					"text": "var:preset|color|base"

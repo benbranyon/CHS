@@ -47,9 +47,9 @@
 
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|x-large","bottom":"var:preset|spacing|x-large","right":"var:preset|spacing|medium","left":"var:preset|spacing|medium"},"margin":{"top":"0","bottom":"0"}}},"backgroundColor":"tertiary","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-tertiary-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--x-large);padding-right:var(--wp--preset--spacing--medium);padding-bottom:var(--wp--preset--spacing--x-large);padding-left:var(--wp--preset--spacing--medium)"><!-- wp:group {"align":"wide","layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"10rem"}} -->
-<div class="wp-block-group alignwide"><!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":51452,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/dogs/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/05/floppy-ear-dog.jpg' ) ); ?>" alt="" class="wp-image-51452" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<div class="wp-block-group alignwide"><!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":51452,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/dogs/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/05/floppy-ear-dog.jpg' ) ); ?>" alt="" class="wp-image-51452" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -57,9 +57,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":34060,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/cats/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2019/01/fi-cat-directory-580x305.jpg' ) ); ?>" alt="" class="wp-image-34060" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":34060,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/cats/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2019/01/fi-cat-directory-580x305.jpg' ) ); ?>" alt="" class="wp-image-34060" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -67,9 +67,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":57027,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/animals/surrender/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/05/fi-surrender-2021.jpg' ) ); ?>" alt="" class="wp-image-57027" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":57027,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/animals/surrender/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2021/05/fi-surrender-2021.jpg' ) ); ?>" alt="" class="wp-image-57027" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->
@@ -77,9 +77,9 @@
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"link-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group link-card"><!-- wp:image {"id":33445,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom","style":{"border":{"radius":"0.75rem"}}} -->
-<figure class="wp-block-image size-large has-custom-border"><a href="<?php echo esc_url( home_url( '/adoptions/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2016/04/fi-recent-adopt-580x305.jpg' ) ); ?>" alt="" class="wp-image-33445" style="border-radius:0.75rem;aspect-ratio:1;object-fit:cover"/></a></figure>
+<!-- wp:group {"className":"link-card chs-card","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group link-card chs-card"><!-- wp:image {"id":33445,"aspectRatio":"1","scale":"cover","sizeSlug":"large","linkDestination":"custom"} -->
+<figure class="wp-block-image size-large"><a href="<?php echo esc_url( home_url( '/adoptions/' ) ); ?>"><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2016/04/fi-recent-adopt-580x305.jpg' ) ); ?>" alt="" class="wp-image-33445" style="aspect-ratio:1;object-fit:cover"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading {"fontSize":"medium"} -->

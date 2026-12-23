@@ -1,17 +1,19 @@
 .wp-block-chs-animal-details dl {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(max(7.5rem, 30%), 1fr));
+	gap: 0.6rem;
 	margin: 0;
 }
 
 .wp-block-chs-animal-details dl > div {
-	display: flex;
-	gap: 1rem;
-	padding: 0.6rem 0;
-	border-bottom: 1px solid var(--wp--preset--color--border-light);
+	padding: 0.7rem 1rem;
+	border-radius: 0.75rem;
+	background: var(--wp--preset--color--tertiary);
 }
 
 .wp-block-chs-animal-details dt {
-	flex: 0 0 6rem;
 	color: var(--wp--preset--color--secondary);
+	font-size: var(--wp--preset--font-size--x-small);
 }
 
 .wp-block-chs-animal-details dd {

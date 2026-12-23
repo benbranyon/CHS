@@ -6,3 +6,30 @@
 .news-post > .wp-block-column {
 	max-width: 48rem;
 }
+
+/* Dog and cat pages: the photo stays in view beside a long write-up. */
+.animal-page > .animal-page__photo {
+	position: sticky;
+	top: 2rem;
+	align-self: flex-start;
+}
+
+.animal-page__photo img {
+	width: 100%;
+	max-height: 44rem;
+	object-fit: cover;
+}
+
+.animal-page > .animal-page__photo:not(:has(img)) {
+	display: none;
+}
+
+.animal-page > .wp-block-column {
+	max-width: 48rem;
+}
+
+@media (max-width: 781px) {
+	.animal-page > .animal-page__photo {
+		position: static;
+	}
+}

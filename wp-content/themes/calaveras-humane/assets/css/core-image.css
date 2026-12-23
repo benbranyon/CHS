@@ -6,3 +6,7 @@
 .link-card .wp-block-image img {
 	width: 100%;
 }
+
+.animal-page .wp-block-post-content img {
+	border-radius: 0.75rem;
+}

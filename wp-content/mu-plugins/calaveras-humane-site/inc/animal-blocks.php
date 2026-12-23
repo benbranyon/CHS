@@ -20,6 +20,7 @@ function register_animal_blocks() {
 		'animal-status'  => array( 'Animal Status', 'Available, Pending or Adopted.', 'tag' ),
 		'animal-summary' => array( 'Animal Summary', 'One line with age and breed, for cards.', 'editor-alignleft' ),
 		'animal-details' => array( 'Animal Details', 'Breed, age, sex and other details. Blank ones are left out.', 'list-view' ),
+		'animal-contact' => array( 'Animal Contact', 'How to meet this animal, or where to find others once it has been adopted.', 'phone' ),
 	);
 	foreach ( $blocks as $name => list( $title, $description, $icon ) ) {
 		register_block_type(
@@ -130,6 +131,50 @@ function render_animal_details( $attributes, $content, $block ) {
 		$html .= '<h2>Good to know</h2><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $considerations ) ) . '</li></ul>';
 	}
 	return $html ? sprintf( '<div %s>%s</div>', get_block_wrapper_attributes(), $html ) : '';
+}
+
+/**
+ * Render the box that says what to do next.
+ */
+function render_animal_contact( $attributes, $content, $block ) {
+	$id = get_block_animal_id( $block );
+	if ( ! $id && ! is_block_preview() ) {
+		return '';
+	}
+
+	if ( ! $id || has_term( 'available', 'animal_status', $id ) ) {
+		$name    = $id ? get_the_title( $id ) : 'Buddy';
+		$class   = 'is-available';
+		$heading = "Want to meet $name?";
+		// Animals in foster homes aren't at the adoption center.
+		$text    = $id && get_animal_field( 'in_foster', $id )
+			? "Give us a call to ask about $name."
+			: "Give us a call to ask about $name, or visit our adoption center in Angels Camp.";
+		$buttons = array(
+			array( 'tel:+12097369417', 'Call (209) 736-9417', ' has-orange-dark-background-color has-background' ),
+			array( home_url( '/animals/#adopt' ), 'How To Adopt', ' is-outline' ),
+		);
+	} else {
+		$class   = 'is-unavailable';
+		$heading = 'Looking for a new friend?';
+		$text    = 'See the animals who still need a home.';
+		$buttons = array(
+			array( home_url( '/dogs/' ), 'See the Dogs', '' ),
+			array( home_url( '/cats/' ), 'See the Cats', '' ),
+		);
+	}
+
+	$links = '';
+	foreach ( $buttons as list( $url, $label, $button_class ) ) {
+		$links .= sprintf( '<a class="wp-element-button%s" href="%s">%s</a>', esc_attr( $button_class ), esc_url( $url ), esc_html( $label ) );
+	}
+	return sprintf(
+		'<div %s><h2>%s</h2><p>%s</p><div class="wp-block-chs-animal-contact__buttons">%s</div></div>',
+		get_block_wrapper_attributes( array( 'class' => $class ) ),
+		wp_kses_post( $heading ),
+		wp_kses_post( $text ),
+		$links
+	);
 }
 
 /**

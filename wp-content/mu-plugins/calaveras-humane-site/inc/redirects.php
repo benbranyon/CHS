@@ -1,9 +1,12 @@
 <?php
 /**
- * Redirects for pages retired in the rebuild.
+ * Redirects from old addresses.
  *
- * The old pages are kept as drafts. A redirect only runs when its address would
- * be "page not found", so publishing an old page again turns its redirect off.
+ * Covers pages retired in the rebuild (kept as drafts) and the rules from the
+ * old site's Redirection plugin, which this file replaces.
+ *
+ * A redirect only runs when its address would be "page not found" or an old
+ * category listing, so publishing an old page again turns its redirect off.
  *
  * @package CalaverasHumaneSite
  */
@@ -13,35 +16,159 @@ namespace CalaverasHumaneSite;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Old path => new path. Each one also covers any pages under the old path.
+ * New address => old paths. An old path also covers any addresses under it,
+ * unless one of those is listed separately.
  */
-const RETIRED_PAGES = array(
-	'animals/available-dogs'                    => '/dogs/',
-	'animals/available-cats'                    => '/cats/',
-	'animals/recent-pet-adoptions'              => '/animal-status/adopted/', // And 16 monthly pages.
-	'animals/small-animals'                     => '/animals/',
-	'animals/thank-you-chs-heroes'              => '/thank-you/',
-	'gratitude'                                 => '/thank-you/',
-	'gratitude-1'                               => '/thank-you/',
-	'help-the-animals/betty-white-challenge'    => '/help-the-animals/',
-	'help-the-animals/giving-tuesday-2025'      => '/help-the-animals/',
-	'help-the-animals/valentines-day-donations' => '/help-the-animals/',
+const REDIRECTS = array(
+	'/dogs/' => array(
+		'animals/available-dogs',
+		'category/available-dogs',
+	),
+	'/cats/' => array(
+		'animals/adopt/kitten-catalog',
+		'animals/available-cats',
+		'category/available-cats',
+		'kitten-season-has-arrived',
+	),
+	'/animal-status/adopted/' => array(
+		'animals/recent-cat-adoptions',
+		'animals/recent-pet-adoptions', // And 16 monthly pages.
+		'category/recent-animal-adoption',
+		'new-home',
+		'new-homes',
+	),
+	'/animals/' => array(
+		'animals/adopt',
+		'animals/small-animals',
+	),
+	'/services/' => array(
+		'f-o-f-feed-ferals',
+		'feeding-stray-cats',
+		'food-needed',
+		'friendly-ferals-need-a-home',
+		'if-you-feed-feral-cats',
+		'pet-food-bank-opens',
+		'pet-food-bank-update',
+		'services/feral-feline-project',
+	),
+	'/help-the-animals/' => array(
+		'help-the-animals/betty-white-challenge',
+		'help-the-animals/giving-tuesday-2025',
+		'help-the-animals/valentines-day-donations',
+		'wooftrax-walk-for-the-animals',
+	),
+	'/help-the-animals/make-a-donation/' => array(
+		'donate',
+		'help-the-animals/donate',
+		'help-the-animals/donate-online',
+		'help-the-animals/donation',
+	),
+	'/help-the-animals/small-blankets/' => array(
+		'kitty-knitters-needed',
+	),
+	'/volunteer-to-help/' => array(
+		'volunteer',
+		'volunteer-to-help/foster-program',
+		'volunteer-to-help/volunteer',
+	),
+	'/where-why/' => array(
+		'where-why/chs-faq',
+		'where-why/organizational-information',
+	),
+	'/where-why/#contact' => array(
+		'we-have-new-hours-now',
+		'where-why/contact',
+	),
+	'/where-why/#newsletter' => array(
+		'news/newsletter',
+		'our-e-newsletter',
+	),
+	'/thank-you/' => array(
+		'animals/thank-you-chs-heroes',
+		'bissell-pet-foundation-grant',
+		'calaveras-community-foundation',
+		'calaveras-county-frog-jump-employees',
+		'formula-drive-thank',
+		'gratitude',
+		'gratitude-1',
+		'hadean-seidon',
+		'judy-bigelow-knits-and-contributes-blankets',
+		'kitten-formula-drive-2020',
+		'kitten-season',
+		'linda-burns',
+		'office-of-education',
+		'thank-you-calaveras-chamber-of-commerce',
+		'thank-you-calaveras-community-foundation',
+		'thank-you-jackson-creek-veterinary-clinic-and-blue-oaks-veterinary-hospital',
+		'thank-you-native-daughters-of-the-golden-west',
+		'thank-you-to-richard-hurkman',
+		'thank-you-women-of-the-moose-ebbetts-pass',
+		'thank-you/chs-heroes-2020',
+		'thank-you/gratitude-2020',
+		'thank-you/gratitude-2021',
+		'thank-you/thank-you-2021-volunteers',
+		'thanks-to-tractor-supply-company',
+		'the-gift-of-giving',
+		'toy-drive',
+		'what-about-tomorrow',
+	),
+	'/news-events/' => array(
+		'2018-year-review',
+		'category/news-events',
+		'news',
+		'our-40th-anniversary',
+	),
+	'/the-new-shelter-is-open/' => array(
+		'angels-camp-shelter',
+		'catio-installation',
+		'common-area-for-dogs',
+		'hi-honkers',
+		'history-shelter',
+		'news-about-our-opening',
+		'our-new-lobby',
+		'paving-driveway',
+		'small-animal-room',
+		'they-can-strut-on-the-catwalk',
+		'tiny-office',
+		'we-bought-a-building',
+	),
+	'/spay-one-cat-or-dog/' => array(
+		'have-her-spayed',
+		'spay-or-neuter',
+		'want-to-save-sixteen-dogs',
+		'what-would-you-do',
+	),
+	'/a-successful-pet-food-bank-drive-through/' => array(
+		'food-bank-drive-thru-on-saturday',
+	),
+	'/' => array(
+		'animals/lost-found',
+		'animals/lost-found__trashed',
+		'cat-lost-in-arnold',
+		'category/lost-pets',
+	),
 );
 
 /**
- * Send visitors from a retired page to the page that replaced it.
+ * Send visitors from an old address to the page that replaced it.
  */
-function redirect_retired_pages() {
-	if ( ! is_404() ) {
+function redirect_old_addresses() {
+	if ( ! is_404() && ! is_category() ) {
 		return;
 	}
-	$path = trim( $GLOBALS['wp']->request, '/' ) . '/';
-	foreach ( RETIRED_PAGES as $old => $new ) {
-		if ( str_starts_with( $path, $old . '/' ) ) {
-			wp_safe_redirect( home_url( $new ), 301 );
+	$new_by_old = array();
+	foreach ( REDIRECTS as $new => $old_paths ) {
+		$new_by_old += array_fill_keys( $old_paths, $new );
+	}
+	// Try the full path, then each path above it.
+	$path = trim( $GLOBALS['wp']->request, '/' );
+	while ( '' !== $path && '.' !== $path ) {
+		if ( isset( $new_by_old[ $path ] ) ) {
+			wp_safe_redirect( home_url( $new_by_old[ $path ] ), 301 );
 			exit;
 		}
+		$path = dirname( $path );
 	}
 }
 // Before WordPress guesses at a similar address (priority 10).
-add_action( 'template_redirect', __NAMESPACE__ . '\redirect_retired_pages', 1 );
+add_action( 'template_redirect', __NAMESPACE__ . '\redirect_old_addresses', 1 );

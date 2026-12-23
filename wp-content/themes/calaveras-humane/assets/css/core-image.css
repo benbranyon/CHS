@@ -1,0 +1,8 @@
+/* Keep cards the same size, even when a photo is small. */
+.link-card .wp-block-image > a {
+	display: block;
+}
+
+.link-card .wp-block-image img {
+	width: 100%;
+}

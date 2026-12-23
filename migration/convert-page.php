@@ -80,7 +80,7 @@ class Convert_Page_Command {
 			} elseif ( $anchor === $this->anchor ) {
 				$this->anchor = '';
 			}
-			$sections[] = $this->section( $inner, $anchor, 0 === count( $sections ) % 2 ? 'tertiary' : '' );
+			$sections[] = $this->section( $inner, $anchor, 1 === count( $sections ) % 2 ? 'tertiary' : '' );
 		}
 		if ( $this->anchor ) {
 			$this->notes[] = "Anchor #{$this->anchor} had nothing after it.";
@@ -199,6 +199,12 @@ class Convert_Page_Command {
 				return "<!-- wp:html -->\n<iframe src=\"$src\" title=\"Map of " . esc_attr( $s['address'] ?? '' ) . "\" width=\"100%\" height=\"400\" style=\"border:0;border-radius:0.75rem\" loading=\"lazy\"></iframe>\n<!-- /wp:html -->";
 			case 'testimonial-carousel':
 				return $this->testimonials( $s['slides'] ?? array() );
+			case 'posts':
+				if ( 'by_id' === ( $s['posts_post_type'] ?? '' ) ) {
+					return $this->cards( $s );
+				}
+				$this->notes[] = 'Left out an automatic list of posts. Add a Query block by hand.';
+				return '';
 			case 'call-to-action':
 				return implode(
 					"\n\n",
@@ -323,6 +329,40 @@ class Convert_Page_Command {
 		}
 		$this->notes[] = 'Turned a testimonial slider into a grid of quotes, without the small photos.';
 		return "<!-- wp:group {\"align\":\"wide\",\"layout\":{\"type\":\"grid\",\"minimumColumnWidth\":\"20rem\"}} -->\n<div class=\"wp-block-group alignwide\">" . implode( "\n\n", $html ) . "</div>\n<!-- /wp:group -->";
+	}
+
+	/**
+	 * Turn a hand-picked list of pages into linked photo cards.
+	 */
+	private function cards( $settings ) {
+		$pages = get_posts(
+			array(
+				'post_type'   => 'any',
+				'post__in'    => array_map( 'intval', $settings['posts_posts_ids'] ?? array() ),
+				'orderby'     => 'menu_order' === ( $settings['posts_orderby'] ?? '' ) ? array( 'menu_order' => 'ASC', 'title' => 'ASC' ) : 'post__in',
+				'numberposts' => -1,
+			)
+		);
+		$html  = array();
+		foreach ( $pages as $page ) {
+			$url   = get_permalink( $page );
+			$id    = (int) get_post_thumbnail_id( $page );
+			$title = '<a href="' . esc_url( $url ) . '">' . esc_html( get_the_title( $page ) ) . '</a>';
+			$image = '';
+			if ( $id ) {
+				// The title below says where the link goes, so the photo needs no description.
+				$src   = esc_url( wp_get_attachment_image_url( $id, 'large' ) );
+				$image = "<!-- wp:image {\"id\":$id,\"aspectRatio\":\"1\",\"scale\":\"cover\",\"sizeSlug\":\"large\",\"linkDestination\":\"custom\",\"style\":{\"border\":{\"radius\":\"0.75rem\"}}} -->\n<figure class=\"wp-block-image size-large has-custom-border\"><a href=\"" . esc_url( $url ) . "\"><img src=\"$src\" alt=\"\" class=\"wp-image-$id\" style=\"border-radius:0.75rem;aspect-ratio:1;object-fit:cover\"/></a></figure>\n<!-- /wp:image -->\n\n";
+			} else {
+				$this->notes[] = "No photo for the \"{$page->post_title}\" card.";
+			}
+			$html[] = "<!-- wp:group {\"className\":\"link-card\",\"style\":{\"spacing\":{\"blockGap\":\"0.75rem\"}},\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group link-card\">$image" . $this->heading( $title, 2, 'medium' ) . "</div>\n<!-- /wp:group -->";
+		}
+		$missing = count( $settings['posts_posts_ids'] ?? array() ) - count( $pages );
+		if ( $missing ) {
+			$this->notes[] = "$missing page(s) in a card list are no longer published.";
+		}
+		return "<!-- wp:group {\"align\":\"wide\",\"layout\":{\"type\":\"grid\",\"columnCount\":3,\"minimumColumnWidth\":\"16rem\"}} -->\n<div class=\"wp-block-group alignwide\">" . implode( "\n\n", $html ) . "</div>\n<!-- /wp:group -->";
 	}
 
 	private function section( $inner, $anchor, $background ) {

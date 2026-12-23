@@ -1,0 +1,11 @@
+.link-card .wp-block-heading {
+	margin-bottom: 0;
+}
+
+.link-card .wp-block-heading a {
+	text-decoration: none;
+}
+
+.link-card .wp-block-heading a:hover {
+	text-decoration: underline;
+}

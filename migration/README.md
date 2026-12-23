@@ -72,3 +72,12 @@ ddev wp --require=migration/pages.php chs build-page home
 ```
 
 It won't replace a page someone has edited since the last build, unless you add `--force`. The old Elementor layout stays in the page's `_elementor_data`.
+
+## Titles and descriptions for Google
+
+Fills in Yoast for the main pages, Dogs, Cats and Recent Adoptions, and sets the pattern for single animals and news posts. Run it once. After that, edit them in WordPress, because running it again replaces them.
+
+```bash
+ddev wp --require=migration/seo.php chs set-seo
+ddev wp yoast index --reindex --skip-confirmation
+```

@@ -1,0 +1,8 @@
+/* News posts without a main photo: don't leave a gap where it would be. */
+.news-post > .news-post-photo:not(:has(img)) {
+	display: none;
+}
+
+.news-post > .wp-block-column {
+	max-width: 48rem;
+}

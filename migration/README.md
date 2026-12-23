@@ -43,6 +43,20 @@ Anything without a clear species or status is reported as "needs a decision" and
 
 Drafts on the old site aren't migrated.
 
+## News
+
+Converts news posts to blocks. Addresses, dates, categories and main photos stay the same. Like the animals, it reads the `legacy` copy, so load the latest export first (step 1 above).
+
+```bash
+ddev wp --require=migration/news.php chs migrate-news
+ddev snapshot
+ddev wp --require=migration/news.php chs migrate-news --run
+```
+
+The first command only reports. Running it again adds new posts and updates changed ones, and never overwrites posts edited on the new site. After changing the script, add `--refresh`.
+
+The old Elementor templates for news posts ("News Single Post", "News Post With Video", "Gratitude Post") are set to draft. The theme's `single.html` replaces them.
+
 ## Pages
 
 Each converted page has a file in `pages/`. To draft one from an Elementor page, using its path:

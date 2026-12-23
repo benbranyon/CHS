@@ -1,0 +1,15 @@
+.wp-block-chs-animal-status {
+	width: fit-content;
+	margin-bottom: 0;
+	padding: 0.2em 0.8em;
+	border-radius: 100rem;
+	background: var(--wp--preset--color--primary-accent);
+	color: var(--wp--preset--color--main);
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+}
+
+.wp-block-chs-animal-status.is-available {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--base);
+}

@@ -33,3 +33,15 @@ A starting point. Revisit for the redesign.
 Font: Montserrat (400 and 500).
 
 Both teals are low-contrast against white, so white text on a teal button fails WCAG AA. Darken the teal for buttons and links.
+
+## Animal pages
+
+| Page | Template |
+|---|---|
+| `/dogs/`, `/cats/` | `archive-dog.html`, `archive-cat.html` |
+| One animal | `single-dog.html`, `single-cat.html`, both using `patterns/animal-single.php` |
+| `/animal-status/adopted/` | `taxonomy-animal_status-adopted.html` |
+
+Cards in every listing come from `patterns/animal-card.php`. The status, summary and details blocks and the rules for what each page lists are in the site plugin.
+
+After adding a pattern file, raise `Version` in `style.css`. WordPress caches the list of patterns until the version changes.

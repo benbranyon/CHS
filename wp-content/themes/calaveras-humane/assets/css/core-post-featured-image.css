@@ -1,0 +1,10 @@
+/* Stands in for the photo on cards when an animal doesn't have one. */
+.animal-photo-placeholder {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	border-radius: 0.75rem;
+	background: var(--wp--preset--color--tertiary);
+	color: var(--wp--preset--color--secondary);
+	font-size: var(--wp--preset--font-size--small);
+}

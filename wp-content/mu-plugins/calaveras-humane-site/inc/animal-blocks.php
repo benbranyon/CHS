@@ -1,0 +1,155 @@
+<?php
+/**
+ * Blocks that show a dog or cat's status and details.
+ *
+ * They're PHP only: WordPress adds them to the editor by itself because of
+ * the autoRegister flag. Styles are in the theme, in assets/css/chs-*.css.
+ *
+ * @package CalaverasHumaneSite
+ */
+
+namespace CalaverasHumaneSite;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Register the blocks.
+ */
+function register_animal_blocks() {
+	$blocks = array(
+		'animal-status'  => array( 'Animal Status', 'Available, Pending or Adopted.', 'tag' ),
+		'animal-summary' => array( 'Animal Summary', 'One line with age and breed, for cards.', 'editor-alignleft' ),
+		'animal-details' => array( 'Animal Details', 'Breed, age, sex and other details. Blank ones are left out.', 'list-view' ),
+	);
+	foreach ( $blocks as $name => list( $title, $description, $icon ) ) {
+		register_block_type(
+			"chs/$name",
+			array(
+				'api_version'     => 3,
+				'title'           => $title,
+				'description'     => $description,
+				'icon'            => $icon,
+				'category'        => 'theme',
+				'uses_context'    => array( 'postId' ),
+				'supports'        => array(
+					'autoRegister' => true,
+					'html'         => false,
+				),
+				'render_callback' => __NAMESPACE__ . '\render_' . str_replace( '-', '_', $name ),
+			)
+		);
+	}
+}
+add_action( 'init', __NAMESPACE__ . '\register_animal_blocks' );
+
+/**
+ * The dog or cat a block should show, or 0 if there isn't one.
+ *
+ * @param \WP_Block $block Block instance.
+ */
+function get_block_animal_id( $block ) {
+	$id = (int) ( $block->context['postId'] ?? get_the_ID() );
+	return in_array( get_post_type( $id ), ANIMAL_POST_TYPES, true ) ? $id : 0;
+}
+
+/**
+ * Whether to show sample text, because a template is being edited.
+ */
+function is_block_preview() {
+	return defined( 'REST_REQUEST' ) && REST_REQUEST;
+}
+
+/**
+ * Render the status label.
+ */
+function render_animal_status( $attributes, $content, $block ) {
+	$id    = get_block_animal_id( $block );
+	$terms = $id ? get_the_terms( $id, 'animal_status' ) : array();
+	$term  = $terms && ! is_wp_error( $terms ) ? $terms[0] : null;
+	if ( ! $term && ! is_block_preview() ) {
+		return '';
+	}
+	return sprintf(
+		'<p %s>%s</p>',
+		get_block_wrapper_attributes( array( 'class' => 'is-' . sanitize_html_class( $term->slug ?? 'available' ) ) ),
+		esc_html( $term->name ?? 'Available' )
+	);
+}
+
+/**
+ * Render the one-line summary.
+ */
+function render_animal_summary( $attributes, $content, $block ) {
+	$id    = get_block_animal_id( $block );
+	$parts = $id ? array( get_animal_age( $id ), get_animal_field( 'breed', $id ) ) : array();
+	if ( ! $id && is_block_preview() ) {
+		$parts = array( 'Adult', 'Labrador mix' );
+	}
+	$parts = array_filter( $parts );
+	if ( ! $parts ) {
+		return '';
+	}
+	return sprintf( '<p %s>%s</p>', get_block_wrapper_attributes(), esc_html( implode( ' · ', $parts ) ) );
+}
+
+/**
+ * Render the list of details.
+ */
+function render_animal_details( $attributes, $content, $block ) {
+	$id             = get_block_animal_id( $block );
+	$considerations = array();
+
+	if ( $id ) {
+		$details        = array(
+			'Breed'   => get_animal_field( 'breed', $id ),
+			'Age'     => get_animal_age( $id ),
+			'Born'    => get_animal_field( 'birth_date', $id ),
+			'Sex'     => get_animal_field( 'sex', $id ),
+			'Coat'    => get_animal_field( 'coat', $id ),
+			'Color'   => get_animal_field( 'color', $id ),
+			'Adopted' => has_term( 'adopted', 'animal_status', $id ) ? get_animal_field( 'adoption_date', $id ) : '',
+		);
+		$considerations = array_filter( (array) get_animal_field( 'special_considerations', $id ) );
+	} elseif ( is_block_preview() ) {
+		$details        = array(
+			'Breed' => 'Labrador mix',
+			'Age'   => 'Adult',
+			'Sex'   => 'Female',
+		);
+		$considerations = array( 'Best with no cats' );
+	} else {
+		return '';
+	}
+
+	$rows = '';
+	foreach ( array_filter( $details ) as $label => $value ) {
+		$rows .= sprintf( '<div><dt>%s</dt><dd>%s</dd></div>', esc_html( $label ), esc_html( $value ) );
+	}
+	$html = $rows ? "<dl>$rows</dl>" : '';
+	if ( $considerations ) {
+		$html .= '<h2>Good to know</h2><ul><li>' . implode( '</li><li>', array_map( 'esc_html', $considerations ) ) . '</li></ul>';
+	}
+	return $html ? sprintf( '<div %s>%s</div>', get_block_wrapper_attributes(), $html ) : '';
+}
+
+/**
+ * Read an ACF field, or return '' if ACF is off.
+ *
+ * @param string $name Field name.
+ * @param int    $id   Post ID.
+ */
+function get_animal_field( $name, $id ) {
+	return function_exists( 'get_field' ) ? get_field( $name, $id ) : '';
+}
+
+/**
+ * Age group as visitors should see it: Puppy or Kitten instead of Baby.
+ *
+ * @param int $id Post ID.
+ */
+function get_animal_age( $id ) {
+	if ( 'baby' === get_post_meta( $id, 'age_group', true ) ) {
+		return 'dog' === get_post_type( $id ) ? 'Puppy' : 'Kitten';
+	}
+	return get_animal_field( 'age_group', $id );
+}

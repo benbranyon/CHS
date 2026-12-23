@@ -31,4 +31,10 @@ Photos: the featured image is the main photo. Extra photos go in a Gallery block
 
 ## `inc/`
 
-Any `.php` file in `inc/` loads automatically, for small site code such as a Query Loop filter that lists dogs and cats together.
+Any `.php` file in `inc/` loads automatically.
+
+| File | What it does |
+|---|---|
+| `content-types.php` | Dogs, Cats and the Status taxonomy |
+| `animal-blocks.php` | Blocks that show an animal's status, summary and details |
+| `animal-listings.php` | Keeps adopted animals off `/dogs/` and `/cats/`, and sorts Recent Adoptions by adoption date |

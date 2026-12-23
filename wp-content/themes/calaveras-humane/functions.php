@@ -48,3 +48,18 @@ function enqueue_block_styles() {
 	}
 }
 add_action( 'init', __NAMESPACE__ . '\enqueue_block_styles' );
+
+/**
+ * Keep animal cards lined up when an animal has no photo.
+ *
+ * @param string $html  Block HTML.
+ * @param array  $block Parsed block.
+ */
+function add_photo_placeholder( $html, $block ) {
+	$is_card = ! empty( $block['attrs']['isLink'] ) && in_array( get_post_type(), array( 'dog', 'cat' ), true );
+	if ( '' === trim( $html ) && $is_card ) {
+		return '<div class="wp-block-post-featured-image animal-photo-placeholder">No photo yet</div>';
+	}
+	return $html;
+}
+add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\add_photo_placeholder', 10, 2 );

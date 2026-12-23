@@ -81,3 +81,9 @@ Fills in Yoast for the main pages, Dogs, Cats and Recent Adoptions, and sets the
 ddev wp --require=migration/seo.php chs set-seo
 ddev wp yoast index --reindex --skip-confirmation
 ```
+
+To hide category, tag, author and image attachment pages from Google, plus the Available and Pending lists:
+
+```bash
+ddev wp --require=migration/seo.php chs hide-from-google
+```

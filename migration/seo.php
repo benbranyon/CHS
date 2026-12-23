@@ -89,3 +89,35 @@ WP_CLI::add_command(
 		WP_CLI::success( 'Titles and descriptions saved. Now run: wp yoast index --reindex --skip-confirmation' );
 	}
 );
+
+/**
+ * Hide pages from Google that mostly repeat others. Visitors can still open them.
+ *
+ * ddev wp --require=migration/seo.php chs hide-from-google
+ */
+WP_CLI::add_command(
+	'chs hide-from-google',
+	function () {
+		global $wpdb;
+		// Category, tag, author and image attachment pages.
+		foreach ( array( 'noindex-tax-category', 'noindex-tax-post_tag', 'noindex-author-wpseo', 'noindex-attachment' ) as $key ) {
+			WPSEO_Options::set( $key, true, 'wpseo_titles' );
+		}
+		// These repeat /dogs/ and /cats/.
+		foreach ( array( 'available', 'pending' ) as $slug ) {
+			$term = get_term_by( 'slug', $slug, 'animal_status' );
+			if ( $term ) {
+				WPSEO_Taxonomy_Meta::set_values( $term->term_id, 'animal_status', array( 'wpseo_noindex' => 'noindex' ) );
+				// Yoast's saved copy. It makes a new one on the next visit.
+				$wpdb->delete(
+					$wpdb->prefix . 'yoast_indexable',
+					array(
+						'object_id'   => $term->term_id,
+						'object_type' => 'term',
+					)
+				);
+			}
+		}
+		WP_CLI::success( 'Hidden from Google.' );
+	}
+);

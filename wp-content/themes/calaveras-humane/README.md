@@ -38,7 +38,6 @@ Both teals are low-contrast against white, so white text on a teal button fails 
 
 They're in `patterns/header.php` and `patterns/footer.php`. The main menu is the list at the top of `header.php`. If someone edits either one in the Site Editor, WordPress uses that saved copy instead of the file.
 
-Pages still built in Elementor keep the old header and footer until they're converted.
 
 ## Animal pages
 

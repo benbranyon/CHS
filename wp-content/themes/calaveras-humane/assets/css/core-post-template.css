@@ -1,0 +1,30 @@
+/* Search results: small photo beside the text. */
+.search-result {
+	position: relative;
+	min-height: 7rem;
+	padding-left: 8.5rem;
+}
+
+.search-result > .wp-block-post-featured-image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 7rem;
+	margin: 0;
+}
+
+/* Pages without a photo don't need the space for one. */
+.search-result:not(:has(> .wp-block-post-featured-image)) {
+	min-height: 0;
+	padding-left: 0;
+}
+
+.search-results > li + li {
+	margin-top: var(--wp--preset--spacing--medium);
+	padding-top: var(--wp--preset--spacing--medium);
+	border-top: 1px solid var(--wp--preset--color--border-light);
+}
+
+.search-results {
+	margin-top: var(--wp--preset--spacing--medium);
+}

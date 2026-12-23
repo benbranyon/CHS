@@ -63,39 +63,3 @@ function add_photo_placeholder( $html, $block ) {
 	return $html;
 }
 add_filter( 'render_block_core/post-featured-image', __NAMESPACE__ . '\add_photo_placeholder', 10, 2 );
-
-/**
- * Note whether WordPress is showing one of our block templates.
- *
- * @param string $template Template file about to load.
- */
-function note_block_template( $template ) {
-	$GLOBALS['chs_is_block_template'] = ABSPATH . WPINC . '/template-canvas.php' === $template;
-	return $template;
-}
-add_filter( 'template_include', __NAMESPACE__ . '\note_block_template', PHP_INT_MAX );
-
-/**
- * Keep Elementor's styles and scripts off pages that aren't built with it.
- *
- * Can go once Elementor is removed.
- */
-function dequeue_elementor() {
-	if ( empty( $GLOBALS['chs_is_block_template'] ) ) {
-		return;
-	}
-	if ( is_singular() && 'builder' === get_post_meta( get_queried_object_id(), '_elementor_edit_mode', true ) ) {
-		return;
-	}
-	foreach ( array( wp_styles(), wp_scripts() ) as $assets ) {
-		foreach ( $assets->queue as $handle ) {
-			$src = $assets->registered[ $handle ]->src ?? '';
-			if ( str_starts_with( $handle, 'elementor' ) || preg_match( '#/(plugins|uploads)/elementor#', (string) $src ) ) {
-				$assets->dequeue( $handle );
-			}
-		}
-	}
-}
-add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\dequeue_elementor', PHP_INT_MAX );
-add_action( 'wp_print_styles', __NAMESPACE__ . '\dequeue_elementor' ); // Elementor adds its fonts and icons late.
-add_action( 'wp_footer', __NAMESPACE__ . '\dequeue_elementor', 11 );

@@ -1,0 +1,41 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|large","bottom":"var:preset|spacing|x-large","left":"var:preset|spacing|medium","right":"var:preset|spacing|medium"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--large);padding-right:var(--wp--preset--spacing--medium);padding-bottom:var(--wp--preset--spacing--x-large);padding-left:var(--wp--preset--spacing--medium)">
+<!-- wp:query-title {"type":"search","align":"wide","fontSize":"x-large"} /-->
+
+<!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"32rem","justifyContent":"left"}} -->
+<div class="wp-block-group alignwide"><!-- wp:search {"label":"Search this site","showLabel":false,"placeholder":"Search","buttonText":"Search"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"query":{"inherit":true},"align":"wide"} -->
+<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"search-results"} -->
+<!-- wp:group {"className":"search-result","style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group search-result"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1","style":{"border":{"radius":"0.75rem"}}} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"medium"} /-->
+
+<!-- wp:chs/animal-status /-->
+
+<!-- wp:post-excerpt {"excerptLength":30,"fontSize":"small"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>We couldn’t find anything for that. Try a different word, or see <a href="/dogs/">our dogs</a>, <a href="/cats/">our cats</a> or <a href="/news-events/">the news</a>.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"site-footer"} /-->

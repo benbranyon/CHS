@@ -3,7 +3,8 @@
  * Redirects from old addresses.
  *
  * Covers pages retired in the rebuild (kept as drafts) and the rules from the
- * old site's Redirection plugin, which this file replaces.
+ * old site's Redirection plugin, which this file replaces. Old animal posts are
+ * matched by name, so they aren't listed.
  *
  * A redirect only runs when its address would be "page not found" or an old
  * category listing, so publishing an old page again turns its redirect off.
@@ -38,6 +39,7 @@ const REDIRECTS = array(
 		'new-homes',
 	),
 	'/animals/' => array(
+		'hamilton', // A hamster, so there's no dog or cat page.
 		'animals/adopt',
 		'animals/small-animals',
 	),
@@ -150,6 +152,27 @@ const REDIRECTS = array(
 );
 
 /**
+ * Send /name/, where animals used to be, to /dogs/name/ or /cats/name/.
+ */
+function redirect_old_animal() {
+	$name = strtok( $GLOBALS['wp']->request, '/' );
+	if ( ! $name || ! is_404() ) {
+		return;
+	}
+	$animals = get_posts(
+		array(
+			'post_type'   => ANIMAL_POST_TYPES,
+			'name'        => $name,
+			'numberposts' => 1,
+		)
+	);
+	if ( $animals ) {
+		wp_safe_redirect( get_permalink( $animals[0] ), 301 );
+		exit;
+	}
+}
+
+/**
  * Send visitors from an old address to the page that replaced it.
  */
 function redirect_old_addresses() {
@@ -169,6 +192,7 @@ function redirect_old_addresses() {
 		}
 		$path = dirname( $path );
 	}
+	redirect_old_animal();
 }
 // Before WordPress guesses at a similar address (priority 10).
 add_action( 'template_redirect', __NAMESPACE__ . '\redirect_old_addresses', 1 );

@@ -33,7 +33,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="<?php echo esc_url( home_url( '/animal-status/adopted/' ) ); ?>">Recent Adoptions</a></li>
+<li><a href="<?php echo esc_url( home_url( '/adoptions/' ) ); ?>">Recent Adoptions</a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

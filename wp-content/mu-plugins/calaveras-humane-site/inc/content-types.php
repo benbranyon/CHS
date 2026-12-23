@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 const ANIMAL_POST_TYPES = array( 'dog', 'cat' );
 
 // Raise this after changing slugs, URLs or the default statuses below.
-const CONTENT_TYPES_VERSION = '1';
+const CONTENT_TYPES_VERSION = '2';
 
 /**
  * Register the Dog and Cat post types.
@@ -117,6 +117,27 @@ function register_animal_status() {
 	);
 }
 add_action( 'init', __NAMESPACE__ . '\register_animal_status' );
+
+/**
+ * Give the Adopted listing a friendlier address: /adoptions/.
+ */
+function add_adoptions_address() {
+	add_rewrite_rule( '^adoptions/?$', 'index.php?animal_status=adopted', 'top' );
+	add_rewrite_rule( '^adoptions/page/([0-9]+)/?$', 'index.php?animal_status=adopted&paged=$matches[1]', 'top' );
+}
+add_action( 'init', __NAMESPACE__ . '\add_adoptions_address' );
+
+/**
+ * Use /adoptions/ wherever WordPress links to the Adopted status.
+ *
+ * @param string   $link     Term address.
+ * @param \WP_Term $term     Term.
+ * @param string   $taxonomy Taxonomy.
+ */
+function use_adoptions_address( $link, $term, $taxonomy ) {
+	return 'animal_status' === $taxonomy && 'adopted' === $term->slug ? home_url( '/adoptions/' ) : $link;
+}
+add_filter( 'term_link', __NAMESPACE__ . '\use_adoptions_address', 10, 3 );
 
 /**
  * Create the other statuses and refresh permalinks, once per version.

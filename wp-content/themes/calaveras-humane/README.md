@@ -45,7 +45,7 @@ They're in `patterns/header.php` and `patterns/footer.php`. The main menu is the
 |---|---|
 | `/dogs/`, `/cats/` | `archive-dog.html`, `archive-cat.html` |
 | One animal | `single-dog.html`, `single-cat.html`, both using `patterns/animal-single.php` |
-| `/animal-status/adopted/` | `taxonomy-animal_status-adopted.html` |
+| `/adoptions/` | `taxonomy-animal_status-adopted.html` |
 
 Cards in every listing come from `patterns/animal-card.php`. The status, summary and details blocks and the rules for what each page lists are in the site plugin.
 

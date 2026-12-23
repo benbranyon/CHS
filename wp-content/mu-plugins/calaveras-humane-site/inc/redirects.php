@@ -31,7 +31,7 @@ const REDIRECTS = array(
 		'category/available-cats',
 		'kitten-season-has-arrived',
 	),
-	'/animal-status/adopted/' => array(
+	'/adoptions/' => array(
 		'animals/recent-cat-adoptions',
 		'animals/recent-pet-adoptions', // And 16 monthly pages.
 		'category/recent-animal-adoption',

@@ -21,7 +21,7 @@ Field groups are built in the ACF admin (**ACF → Field Groups**). ACF saves ea
 |---|---|---|
 | Post type: Dogs | `dog` | `/dogs/` |
 | Post type: Cats | `cat` | `/cats/` |
-| Taxonomy: Status (Available, Pending, Adopted), on both | `animal_status` | `/animal-status/adopted/` |
+| Taxonomy: Status (Available, Pending, Adopted), on both | `animal_status` | `/adoptions/` |
 
 New animals get the Available status unless another one is picked.
 

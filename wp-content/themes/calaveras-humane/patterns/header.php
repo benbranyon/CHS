@@ -18,7 +18,7 @@ $menu = array(
 			'Dogs'                          => '/dogs/',
 			'Cats'                          => '/cats/',
 			'Surrender a Pet for Re-Homing' => '/animals/surrender/',
-			'Recent Adoptions'              => '/animal-status/adopted/',
+			'Recent Adoptions'              => '/adoptions/',
 		),
 	),
 	array(

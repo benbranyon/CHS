@@ -1,0 +1,4 @@
+/* Orange buttons set their own color, so they miss the theme's hover style. */
+.wp-block-button__link.has-orange-dark-background-color:hover {
+	background-color: #8f4104 !important; /* The preset color class uses !important. */
+}

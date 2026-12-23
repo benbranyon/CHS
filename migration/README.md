@@ -42,3 +42,13 @@ After changing the script itself, add `--refresh` to rebuild animals that haven'
 Anything without a clear species or status is reported as "needs a decision" and skipped. Add the answer to `overrides.php` and run it again.
 
 Drafts on the old site aren't migrated.
+
+## Pages
+
+Pages laid out by hand are in `pages/`. To put one on the site:
+
+```bash
+ddev wp --require=migration/pages.php chs build-page home
+```
+
+It won't replace a page someone has edited since the last build, unless you add `--force`. The old Elementor layout stays in the page's `_elementor_data`.

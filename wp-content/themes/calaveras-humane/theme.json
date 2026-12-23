@@ -97,5 +97,20 @@
 			]
 		}
 	},
-	"styles": {}
+	"styles": {
+		"elements": {
+			"button": {
+				"color": {
+					"background": "var:preset|color|primary",
+					"text": "var:preset|color|base"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|primary-alt-accent",
+						"text": "var:preset|color|base"
+					}
+				}
+			}
+		}
+	}
 }

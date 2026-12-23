@@ -53,3 +53,28 @@ function sort_by_adoption_date( $clauses, $query ) {
 	return $clauses;
 }
 add_filter( 'posts_clauses', __NAMESPACE__ . '\sort_by_adoption_date', 10, 2 );
+
+/**
+ * Let a Query block list available dogs and cats together.
+ *
+ * The block needs "chsAvailableAnimals": true in its query settings. The
+ * editor preview shows dogs only.
+ *
+ * @param array     $query Query arguments.
+ * @param \WP_Block $block Block being rendered.
+ */
+function query_available_animals( $query, $block ) {
+	if ( empty( $block->context['query']['chsAvailableAnimals'] ) ) {
+		return $query;
+	}
+	$query['post_type'] = ANIMAL_POST_TYPES;
+	$query['tax_query'] = array(
+		array(
+			'taxonomy' => 'animal_status',
+			'field'    => 'slug',
+			'terms'    => 'available',
+		),
+	);
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', __NAMESPACE__ . '\query_available_animals', 10, 2 );

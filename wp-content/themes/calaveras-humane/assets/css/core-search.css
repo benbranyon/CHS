@@ -11,13 +11,18 @@
 	position: relative;
 }
 
-.chs-header__search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+.chs-header__search .wp-block-search__input {
 	position: absolute;
 	top: calc(100% + 0.5rem);
 	right: 0;
 	z-index: 10;
 	width: 16rem;
 	background: var(--wp--preset--color--base);
+}
+
+/* Close at once. The box stays out of the header row, so the menu doesn't move. */
+.chs-header__search.wp-block-search__searchfield-hidden .wp-block-search__input {
+	transition: none;
 }
 
 /* On small screens, line it up with the right edge of the header instead. */
@@ -31,7 +36,7 @@
 		position: static;
 	}
 
-	.chs-header__search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+	.chs-header__search .wp-block-search__input {
 		top: calc(100% + 2.75rem);
 	}
 }

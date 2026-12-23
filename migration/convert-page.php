@@ -121,8 +121,13 @@ class Convert_Page_Command {
 			if ( count( $html ) < 2 ) {
 				return $html[0] ?? '';
 			}
-			$html = array_map( fn( $c ) => "<!-- wp:column {\"verticalAlignment\":\"center\"} -->\n<div class=\"wp-block-column is-vertically-aligned-center\">$c</div>\n<!-- /wp:column -->", $html );
-			return "<!-- wp:columns {\"verticalAlignment\":\"center\",\"align\":\"wide\",\"style\":{\"spacing\":{\"blockGap\":{\"left\":\"var:preset|spacing|x-large\"}}}} -->\n<div class=\"wp-block-columns alignwide are-vertically-aligned-center\">" . implode( "\n\n", $html ) . "</div>\n<!-- /wp:columns -->";
+			// Center the columns only when one of them is just a photo.
+			$photo  = array_filter( $html, fn( $c ) => str_starts_with( $c, '<!-- wp:image' ) && 1 === substr_count( $c, '<!-- /wp:' ) );
+			$attr   = $photo ? '"verticalAlignment":"center",' : '';
+			$column = $photo ? ' {"verticalAlignment":"center"}' : '';
+			$class  = $photo ? ' is-vertically-aligned-center' : '';
+			$html   = array_map( fn( $c ) => "<!-- wp:column$column -->\n<div class=\"wp-block-column$class\">$c</div>\n<!-- /wp:column -->", $html );
+			return "<!-- wp:columns {" . $attr . "\"align\":\"wide\",\"style\":{\"spacing\":{\"blockGap\":{\"left\":\"var:preset|spacing|x-large\"}}}} -->\n<div class=\"wp-block-columns alignwide" . ( $photo ? ' are-vertically-aligned-center' : '' ) . '">' . implode( "\n\n", $html ) . "</div>\n<!-- /wp:columns -->";
 		}
 
 		// A section with one column is just that column.
@@ -247,6 +252,7 @@ class Convert_Page_Command {
 	private function text( $html ) {
 		$html = str_replace( array( "\r", '&nbsp;', "\xC2\xA0" ), array( '', ' ', ' ' ), $html );
 		$html = preg_replace( '#</?(div|span)[^>]*>#i', '', $html );
+		$html = str_ireplace( '</br>', '<br>', $html );
 		$html = wp_kses( $html, array_fill_keys( array( 'strong', 'b', 'em', 'i', 'br', 'p', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ), array() ) + array( 'a' => array( 'href' => true ) ) );
 		$html = wpautop( trim( $html ) );
 

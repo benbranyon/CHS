@@ -1,6 +1,101 @@
 {
 	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
 	"version": 3,
-	"settings": {},
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "primary",
+					"name": "Teal",
+					"color": "#1C757B"
+				},
+				{
+					"slug": "primary-accent",
+					"name": "Pale Teal",
+					"color": "#E0F2F4"
+				},
+				{
+					"slug": "primary-alt",
+					"name": "Bright Teal",
+					"color": "#47ABBC"
+				},
+				{
+					"slug": "primary-alt-accent",
+					"name": "Deep Teal",
+					"color": "#0F3B40"
+				},
+				{
+					"slug": "main",
+					"name": "Text",
+					"color": "#1D2B2E"
+				},
+				{
+					"slug": "main-accent",
+					"name": "Text Accent",
+					"color": "#CFE3E6"
+				},
+				{
+					"slug": "base",
+					"name": "White",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "secondary",
+					"name": "Muted Text",
+					"color": "#4A5B5E"
+				},
+				{
+					"slug": "tertiary",
+					"name": "Light Background",
+					"color": "#F1F8F9"
+				},
+				{
+					"slug": "border-light",
+					"name": "Light Border",
+					"color": "#D9E8EA"
+				},
+				{
+					"slug": "border-dark",
+					"name": "Dark Border",
+					"color": "#4A5B5E"
+				},
+				{
+					"slug": "orange",
+					"name": "Orange",
+					"color": "#E96F09"
+				},
+				{
+					"slug": "orange-dark",
+					"name": "Dark Orange",
+					"color": "#B85405"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "primary",
+					"name": "Montserrat",
+					"fontFamily": "Montserrat, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Montserrat",
+							"fontStyle": "normal",
+							"fontWeight": "300 900",
+							"fontDisplay": "swap",
+							"src": [
+								"https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "monospace",
+					"name": "Monospace",
+					"fontFamily": "monospace"
+				}
+			]
+		}
+	},
 	"styles": {}
 }

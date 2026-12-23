@@ -1,0 +1,37 @@
+.chs-header__search .wp-block-search__button {
+	display: flex;
+	margin-left: 0;
+	padding: 0.4rem;
+	background: transparent;
+	color: var(--wp--preset--color--main);
+}
+
+/* Open the search box below its icon, so it doesn't squeeze the header. */
+.chs-header__search .wp-block-search__inside-wrapper {
+	position: relative;
+}
+
+.chs-header__search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+	position: absolute;
+	top: calc(100% + 0.5rem);
+	right: 0;
+	z-index: 10;
+	width: 16rem;
+	background: var(--wp--preset--color--base);
+}
+
+/* On small screens, line it up with the right edge of the header instead. */
+@media (max-width: 1099px) {
+	.chs-header__actions {
+		position: relative;
+	}
+
+	.chs-header__search,
+	.chs-header__search .wp-block-search__inside-wrapper {
+		position: static;
+	}
+
+	.chs-header__search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input {
+		top: calc(100% + 2.75rem);
+	}
+}

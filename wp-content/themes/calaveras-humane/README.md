@@ -32,7 +32,13 @@ A starting point. Revisit for the redesign.
 
 Font: Montserrat (400 and 500).
 
-Both teals are low-contrast against white, so white text on a teal button fails WCAG AA. Darken the teal for buttons and links.
+Both teals are low-contrast against white, so white text on a teal button fails WCAG AA. The theme uses darker versions for buttons and labels: teal `#1C757B` and orange `#B85405`. All colors and the font are set in `theme.json`.
+
+## Header and footer
+
+They're in `patterns/header.php` and `patterns/footer.php`. The main menu is the list at the top of `header.php`. If someone edits either one in the Site Editor, WordPress uses that saved copy instead of the file.
+
+Pages still built in Elementor keep the old header and footer until they're converted.
 
 ## Animal pages
 

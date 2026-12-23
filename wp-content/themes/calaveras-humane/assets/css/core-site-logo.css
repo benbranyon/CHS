@@ -1,0 +1,15 @@
+/* The logo and award images have white backgrounds. This hides them on the footer's tint. */
+.chs-footer img {
+	mix-blend-mode: multiply;
+}
+
+/* Two columns on tablets, so the email address fits on one line. */
+@media (min-width: 782px) and (max-width: 1099px) {
+	.chs-footer .wp-block-columns:not(.is-not-stacked-on-mobile) {
+		flex-wrap: wrap !important;
+	}
+
+	.chs-footer .wp-block-columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
+		flex: 1 1 40%;
+	}
+}

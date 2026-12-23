@@ -45,7 +45,13 @@ Drafts on the old site aren't migrated.
 
 ## Pages
 
-Pages laid out by hand are in `pages/`. To put one on the site:
+Each converted page has a file in `pages/`. To draft one from an Elementor page, using its path:
+
+```bash
+ddev wp --require=migration/convert-page.php chs convert-page services/pets-veterans
+```
+
+That only writes the file and lists what to check by hand. Adjust the layout, then put the page on the site:
 
 ```bash
 ddev wp --require=migration/pages.php chs build-page home

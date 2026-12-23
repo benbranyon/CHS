@@ -14,7 +14,7 @@
  *
  * <page>
  * : File name in migration/pages/, without .php. "home" is the front page.
- * Other names are the page's path.
+ * Otherwise, the page's path. The file is named after its last part.
  *
  * [--force]
  * : Replace the page even if someone edited it since the last build.
@@ -22,7 +22,7 @@
 WP_CLI::add_command(
 	'chs build-page',
 	function ( $args, $flags ) {
-		$file = __DIR__ . '/pages/' . sanitize_file_name( $args[0] ) . '.php';
+		$file = __DIR__ . '/pages/' . sanitize_file_name( basename( $args[0] ) ) . '.php';
 		$page = 'home' === $args[0] ? get_post( get_option( 'page_on_front' ) ) : get_page_by_path( $args[0] );
 		if ( ! is_file( $file ) || ! $page ) {
 			WP_CLI::error( 'No such page or file.' );

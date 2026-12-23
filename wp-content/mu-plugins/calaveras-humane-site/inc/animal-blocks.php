@@ -20,6 +20,7 @@ function register_animal_blocks() {
 		'animal-status'  => array( 'Animal Status', 'Available, Pending or Adopted.', 'tag' ),
 		'animal-summary' => array( 'Animal Summary', 'One line with age and breed, for cards.', 'editor-alignleft' ),
 		'animal-details' => array( 'Animal Details', 'Breed, age, sex and other details. Blank ones are left out.', 'list-view' ),
+		'animal-photos'  => array( 'Animal Photos', 'Extra photos from the write-up. Add the class "without-photos" to the Content block so they only show once.', 'format-gallery' ),
 		'animal-contact' => array( 'Animal Contact', 'How to meet this animal, or where to find others once it has been adopted.', 'phone' ),
 	);
 	foreach ( $blocks as $name => list( $title, $description, $icon ) ) {
@@ -176,6 +177,70 @@ function render_animal_contact( $attributes, $content, $block ) {
 		$links
 	);
 }
+
+/**
+ * Whether a parsed block is a photo or a gallery.
+ *
+ * @param array $block Parsed block.
+ */
+function is_photo_block( $block ) {
+	return in_array( $block['blockName'], array( 'core/gallery', 'core/image' ), true );
+}
+
+/**
+ * Render the photos and galleries from the animal's write-up.
+ */
+function render_animal_photos( $attributes, $content, $block ) {
+	$id = get_block_animal_id( $block );
+	if ( ! $id || post_password_required( $id ) ) {
+		return '';
+	}
+	$photos = array_filter( parse_blocks( get_post_field( 'post_content', $id ) ), __NAMESPACE__ . '\is_photo_block' );
+	$html   = implode( '', array_map( 'render_block', $photos ) );
+	return $html ? sprintf( '<div %s>%s</div>', get_block_wrapper_attributes(), $html ) : '';
+}
+
+/**
+ * Take photos and galleries out of a write-up.
+ *
+ * @param string $content Post content, before blocks are rendered.
+ */
+function remove_photo_blocks( $content ) {
+	return serialize_blocks(
+		array_filter(
+			parse_blocks( $content ),
+			function ( $block ) {
+				return ! is_photo_block( $block );
+			}
+		)
+	);
+}
+
+/**
+ * Leave photos out of Content blocks with the class "without-photos".
+ *
+ * @param string|null $html  Early output, unused.
+ * @param array       $block Parsed block.
+ */
+function before_content_without_photos( $html, $block ) {
+	$classes = explode( ' ', $block['attrs']['className'] ?? '' );
+	if ( 'core/post-content' === $block['blockName'] && in_array( 'without-photos', $classes, true ) ) {
+		add_filter( 'the_content', __NAMESPACE__ . '\remove_photo_blocks', 1 );
+	}
+	return $html;
+}
+add_filter( 'pre_render_block', __NAMESPACE__ . '\before_content_without_photos', 10, 2 );
+
+/**
+ * Stop leaving photos out once the Content block is done.
+ *
+ * @param string $html Block HTML.
+ */
+function after_content_without_photos( $html ) {
+	remove_filter( 'the_content', __NAMESPACE__ . '\remove_photo_blocks', 1 );
+	return $html;
+}
+add_filter( 'render_block_core/post-content', __NAMESPACE__ . '\after_content_without_photos' );
 
 /**
  * Read an ACF field, or return '' if ACF is off.

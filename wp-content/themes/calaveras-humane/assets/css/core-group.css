@@ -17,3 +17,45 @@
 .chs-card :is(.wp-block-post-featured-image, .wp-block-image) a:focus-visible {
 	outline-offset: -4px;
 }
+
+/* Dog and cat pages: photos on the left, everything else on the right. */
+.animal-page {
+	display: grid;
+	gap: var(--wp--preset--spacing--medium);
+}
+
+.wp-block-group.animal-page > * {
+	min-width: 0;
+	margin: 0;
+}
+
+.animal-page__info {
+	max-width: 48rem;
+}
+
+.animal-page > .wp-block-post-featured-image img {
+	width: 100%;
+	max-height: 44rem;
+	object-fit: cover;
+}
+
+.animal-page .wp-block-chs-animal-photos img {
+	border-radius: 0.75rem;
+}
+
+@media (min-width: 782px) {
+	.animal-page:has(> .wp-block-post-featured-image, > .wp-block-chs-animal-photos) {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: auto 1fr;
+		gap: 1.5rem var(--wp--preset--spacing--large);
+	}
+
+	.animal-page:has(> .wp-block-post-featured-image, > .wp-block-chs-animal-photos) > .animal-page__info {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+	}
+
+	.animal-page > :is(.wp-block-post-featured-image, .wp-block-chs-animal-photos) {
+		grid-column: 1;
+	}
+}

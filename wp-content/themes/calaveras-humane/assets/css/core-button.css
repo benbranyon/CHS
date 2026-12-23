@@ -14,3 +14,35 @@
 		padding-left: 1em;
 	}
 }
+
+/*
+ * Outlined buttons: same height as solid ones, and fill in on hover.
+ * Ollie draws the border with "outline", which hides keyboard focus, so use a real border.
+ */
+.wp-block-button.is-style-outline .wp-block-button__link.wp-element-button {
+	padding: calc(0.8em - 2px) calc(1.5em - 2px);
+	border: 2px solid currentcolor;
+	outline: none;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link.wp-element-button:hover {
+	border-color: var(--wp--preset--color--primary-alt-accent);
+	background: var(--wp--preset--color--primary-alt-accent);
+	color: var(--wp--preset--color--base);
+}
+
+.has-primary-alt-accent-background-color .wp-block-button.is-style-outline .wp-block-button__link.wp-element-button:hover {
+	border-color: var(--wp--preset--color--base);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--primary-alt-accent);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link.wp-element-button:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
+
+.has-primary-alt-accent-background-color .wp-block-button .wp-block-button__link.wp-element-button:focus-visible {
+	outline: 2px solid var(--wp--preset--color--base);
+	outline-offset: 2px;
+}

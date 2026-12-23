@@ -28,3 +28,16 @@
 		left: 0;
 	}
 }
+
+/* Left-align the links in the mobile menu. */
+.chs-header .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+	--navigation-layout-text-align: start;
+}
+
+.chs-header .wp-block-navigation__responsive-container.is-menu-open .has-child .wp-block-navigation__submenu-container {
+	align-self: flex-start;
+	align-items: flex-start;
+	margin-left: 0;
+}

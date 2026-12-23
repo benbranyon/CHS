@@ -30,6 +30,9 @@ return array(
 	// Uncategorized puppy from May 2026, no longer listed.
 	67890 => array( 'status' => 'adopted' ), // Plum.
 
+	// Still in the Dog Directory category, but the text says "JUST ADOPTED!".
+	62715 => array( 'status' => 'adopted' ), // Emma.
+
 	// No post type for small animals.
 	66653 => array( 'skip' => 'hamster' ), // Hamilton.
 );

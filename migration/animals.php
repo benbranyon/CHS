@@ -198,6 +198,9 @@ class Animals_Command {
 			$found = array_intersect_key( self::STATUS_BY_CATEGORY, array_flip( explode( ',', $post->categories ) ) );
 			// If a post is in both, the adoption is the newer news.
 			$status = in_array( 'adopted', $found, true ) ? 'adopted' : ( reset( $found ) ?: null );
+			if ( 'available' === $status && preg_match( '/\b(just|been|was|is|now) adopted\b/i', wp_strip_all_tags( $post->post_content ) ) ) {
+				$this->notes['Listed as available, but the text says adopted'][] = $label;
+			}
 		}
 		if ( ! $status ) {
 			$this->row( $post, 'needs a decision', $species, '', 'status: no animal category' );

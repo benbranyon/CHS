@@ -7,11 +7,14 @@
  * Block Types: core/template-part/header
  */
 
+// Menu names with links under them only open the menu, so each menu starts with
+// a link to its main page.
 $menu = array(
 	array(
 		'Animals',
 		'/animals/',
 		array(
+			'All Animals'                   => '/animals/',
 			'Dogs'                          => '/dogs/',
 			'Cats'                          => '/cats/',
 			'Surrender a Pet for Re-Homing' => '/animals/surrender/',
@@ -22,6 +25,7 @@ $menu = array(
 		'Services',
 		'/services/',
 		array(
+			'All Services'                   => '/services/',
 			'Pet Guardian Program'           => '/services/pet-guardian-program/',
 			'Free Pets for Veterans'         => '/services/pets-veterans/',
 			'Senior Pets for Senior Citizens' => '/services/seniors-for-seniors/',
@@ -31,6 +35,7 @@ $menu = array(
 		'Donations',
 		'/help-the-animals/',
 		array(
+			'Ways to Give'             => '/help-the-animals/',
 			'Make a Donation'          => '/help-the-animals/make-a-donation/',
 			'Monthly Donations'        => '/help-the-animals/give-monthly/',
 			'Sponsor Foster Care Pets' => '/help-the-animals/sponsor-a-foster-cat/',
@@ -45,6 +50,7 @@ $menu = array(
 		'About Us',
 		'/where-why/',
 		array(
+			'About CHS'          => '/where-why/',
 			'Contact Us'         => '/where-why/#contact',
 			'Newsletter Sign Up' => '/where-why/#newsletter',
 			'Our Organization'   => '/where-why/#organization',
@@ -73,7 +79,7 @@ $link = static function ( $label, $path ) {
 
 <!-- wp:group {"className":"chs-header__actions","style":{"spacing":{"blockGap":"var:preset|spacing|small"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
 <div class="wp-block-group chs-header__actions">
-<!-- wp:navigation {"ariaLabel":"Main menu","fontSize":"x-small","style":{"spacing":{"blockGap":"1.4rem"}},"layout":{"type":"flex","justifyContent":"right"}} -->
+<!-- wp:navigation {"openSubmenusOnClick":true,"ariaLabel":"Main menu","fontSize":"x-small","style":{"spacing":{"blockGap":"1.4rem"}},"layout":{"type":"flex","justifyContent":"right"}} -->
 <?php foreach ( $menu as list( $label, $path, $children ) ) : ?>
 <?php if ( $children ) : ?>
 <!-- wp:navigation-submenu <?php echo $link( $label, $path ); ?> -->

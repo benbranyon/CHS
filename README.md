@@ -1,8 +1,6 @@
-# Calaveras Humane Society
+# CHS
 
-The custom code behind [calaverashumane.org](https://calaverashumane.org), the website of a nonprofit animal shelter in Angels Camp, California.
-
-It's a WordPress block theme site. Staff edit everything in the standard WordPress editor, with no page builder.
+WordPress block theme site.
 
 ## What's in here
 
@@ -62,14 +60,3 @@ WordPress itself, third-party plugins, the Ollie theme, uploads and the database
 
 More detail: [theme](wp-content/themes/calaveras-humane/README.md), [site plugin](wp-content/mu-plugins/calaveras-humane-site/README.md) and [migration](migration/README.md).
 
-## Deploying
-
-Copy these to the live site's `wp-content`, and send the theme and site plugin **together**, because the theme uses blocks from the plugin:
-
-- `themes/calaveras-humane`
-- `mu-plugins/calaveras-humane-site`
-- `mu-plugins/load-calaveras-humane-site.php`
-
-Then clear the LiteSpeed and Cloudflare caches. Don't deploy `migration` or `.ddev`, and don't clone the repository into the public web folder.
-
-Never import a local database over the live site once staff are posting there. It would erase their changes.

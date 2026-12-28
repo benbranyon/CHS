@@ -21,7 +21,7 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li><a href="<?php echo esc_url( home_url( '/animals/' ) ); ?>">All Animals</a></li>
+<li><a href="<?php echo esc_url( home_url( '/animals/' ) ); ?>">Our Animals</a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

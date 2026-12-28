@@ -14,7 +14,7 @@ $menu = array(
 		'Animals',
 		'/animals/',
 		array(
-			'All Animals'                   => '/animals/',
+			'Our Animals'                   => '/animals/',
 			'Dogs'                          => '/dogs/',
 			'Cats'                          => '/cats/',
 			'Surrender a Pet for Re-Homing' => '/animals/surrender/',

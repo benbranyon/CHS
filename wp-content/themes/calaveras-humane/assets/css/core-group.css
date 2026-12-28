@@ -18,6 +18,52 @@
 	outline-offset: -4px;
 }
 
+/* The heading's link covers the whole card, so a click anywhere opens it. */
+.chs-card {
+	position: relative;
+	transition: box-shadow 0.12s ease-out;
+}
+
+.chs-card :is(.wp-block-post-title, .wp-block-heading) a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.chs-card :is(.wp-block-post-featured-image, .wp-block-image) {
+	overflow: hidden;
+}
+
+.chs-card :is(.wp-block-post-featured-image, .wp-block-image) img {
+	transition: transform 0.2s ease-out;
+}
+
+/* Only with a mouse, so cards don't stay highlighted after a tap. */
+@media (hover: hover) {
+	.chs-card:hover {
+		box-shadow: 0 1px 2px rgb(15 59 64 / 10%), 0 10px 28px rgb(15 59 64 / 16%);
+	}
+
+	.chs-card:hover :is(.wp-block-post-featured-image, .wp-block-image) img {
+		transform: scale(1.03);
+	}
+
+	.chs-card:hover :is(.wp-block-post-title, .wp-block-heading) a {
+		color: var(--wp--preset--color--primary);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chs-card,
+	.chs-card img {
+		transition: none !important;
+	}
+
+	.chs-card:hover img {
+		transform: none !important;
+	}
+}
+
 /* Dog and cat pages: photos on the left, everything else on the right. */
 .animal-page {
 	display: grid;

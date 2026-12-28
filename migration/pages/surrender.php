@@ -139,15 +139,15 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li>$50 first animal</li>
+<li>$50 per cat over 4 months</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>$25 for second animal</li>
+<li>Kitten litters start at $100</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>$100 per litter of 3 or more (under 4 months)</li>
+<li>Dogs $150</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 

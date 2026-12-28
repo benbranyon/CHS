@@ -274,6 +274,18 @@
 
 <!-- wp:list-item -->
 <li>JoAnn Kromfols, <em>Board Member Emeritus</em></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Brad Wolfman</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Katrina Miller</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Kim Rolleri</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:column -->

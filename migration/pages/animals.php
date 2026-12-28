@@ -133,7 +133,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:table -->
-<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Pet</th><th>Fee</th></tr></thead><tbody><tr><td>Adult Dog</td><td>$165</td></tr><tr><td>Puppy</td><td>$225</td></tr><tr><td>Adult Cat</td><td>$75</td></tr><tr><td>One Kitten</td><td>$110</td></tr><tr><td>Two Kittens (same household only)</td><td>$160</td></tr></tbody></table></figure>
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>Pet</th><th>Fee</th></tr></thead><tbody><tr><td>Adult Dog</td><td>$200</td></tr><tr><td>Puppy</td><td>$300</td></tr><tr><td>Cat</td><td>$100</td></tr><tr><td>Kitten</td><td>$125</td></tr><tr><td>Two Kittens</td><td>$175</td></tr></tbody></table></figure>
 <!-- /wp:table -->
 
 <!-- wp:list -->

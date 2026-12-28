@@ -38,7 +38,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Angels Food Markets, <a href="https://marvalfoodstores.org/">Mar-Val Market</a>, <a href="https://www.sierrahillsmarkets.com/">Sierra Hills</a>, and Smart Foods all participate.</p>
+<p><a href="https://angelsfoodmarket.org/">Angels Food Markets</a>, <a href="https://marvalfoodstores.org/">Mar-Val Market</a>, <a href="https://www.sierrahillsmarkets.com/">Sierra Hills</a>, and Smart Foods all participate.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

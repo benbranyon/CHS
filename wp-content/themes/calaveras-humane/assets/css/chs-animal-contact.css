@@ -43,3 +43,46 @@
 	outline: 2px solid var(--wp--preset--color--base);
 	outline-offset: 2px;
 }
+
+.wp-block-chs-animal-contact__share {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.wp-block-chs-animal-contact__share h3 {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wp-block-chs-animal-contact__share :is(a, button):not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0 1.1rem;
+	border: 0;
+	border-radius: 100rem;
+	background: rgb(255 255 255 / 0.14);
+	color: inherit;
+	font: inherit;
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wp-block-chs-animal-contact__share :is(a, button):hover {
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--primary-alt-accent);
+}
+
+/* Keep the button from shrinking or growing when it says "Link copied". */
+.wp-block-chs-animal-contact__share [data-share="copy"] {
+	min-width: 8.25rem;
+}

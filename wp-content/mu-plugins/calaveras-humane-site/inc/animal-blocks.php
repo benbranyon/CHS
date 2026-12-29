@@ -155,6 +155,7 @@ function render_animal_contact( $attributes, $content, $block ) {
 			array( 'tel:+12097369417', 'Call (209) 736-9417', ' has-orange-dark-background-color has-background' ),
 			array( home_url( '/animals/#adopt' ), 'How To Adopt', ' is-outline' ),
 		);
+		$share   = get_share_row( $id, $name );
 	} else {
 		$class   = 'is-unavailable';
 		$heading = 'Looking for a new friend?';
@@ -163,6 +164,7 @@ function render_animal_contact( $attributes, $content, $block ) {
 			array( home_url( '/dogs/' ), 'See the Dogs', '' ),
 			array( home_url( '/cats/' ), 'See the Cats', '' ),
 		);
+		$share   = '';
 	}
 
 	$links = '';
@@ -170,11 +172,47 @@ function render_animal_contact( $attributes, $content, $block ) {
 		$links .= sprintf( '<a class="wp-element-button%s" href="%s">%s</a>', esc_attr( $button_class ), esc_url( $url ), esc_html( $label ) );
 	}
 	return sprintf(
-		'<div %s><h2>%s</h2><p>%s</p><div class="wp-block-chs-animal-contact__buttons">%s</div></div>',
+		'<div %s><h2>%s</h2><p>%s</p><div class="wp-block-chs-animal-contact__buttons">%s</div>%s</div>',
 		get_block_wrapper_attributes( array( 'class' => $class ) ),
 		wp_kses_post( $heading ),
 		wp_kses_post( $text ),
-		$links
+		$links,
+		$share
+	);
+}
+
+/**
+ * The share links for an available animal.
+ *
+ * Copy and Share need JavaScript, so assets/animal-contact.js reveals them.
+ *
+ * @param int    $id   Post ID, or 0 for sample content.
+ * @param string $name Animal's name.
+ */
+function get_share_row( $id, $name ) {
+	$url = $id ? get_permalink( $id ) : home_url( '/' );
+	wp_enqueue_script(
+		'chs-animal-contact',
+		plugins_url( 'assets/animal-contact.js', DIR . '/calaveras-humane-site.php' ),
+		array(),
+		(string) filemtime( DIR . '/assets/animal-contact.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	return sprintf(
+		'<div class="wp-block-chs-animal-contact__share" data-url="%1$s" data-title="%2$s">
+			<h3>%3$s</h3>
+			<a href="%4$s" target="_blank" rel="noopener">Facebook<span class="screen-reader-text"> (opens in a new tab)</span></a>
+			<button type="button" data-share="copy" hidden>Copy link</button>
+			<button type="button" data-share="native" hidden>Share</button>
+			<span role="status" class="screen-reader-text"></span>
+		</div>',
+		esc_url( $url ),
+		esc_attr( wp_strip_all_tags( "Meet $name at Calaveras Humane Society" ) ),
+		wp_kses_post( "Help $name find a home" ),
+		esc_url( 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) )
 	);
 }
 

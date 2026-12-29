@@ -36,5 +36,5 @@ Any `.php` file in `inc/` loads automatically.
 | File | What it does |
 |---|---|
 | `content-types.php` | Dogs, Cats and the Status taxonomy |
-| `animal-blocks.php` | Blocks that show an animal's status, summary and details |
+| `animal-blocks.php` | Blocks that show an animal's status, summary, details and contact box, with share buttons (`assets/animal-contact.js`) |
 | `animal-listings.php` | Keeps adopted animals off `/dogs/` and `/cats/`, and sorts Recent Adoptions by adoption date |

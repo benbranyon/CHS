@@ -40,3 +40,4 @@ Any `.php` file in `inc/` loads automatically.
 | `animal-sharing.php` | Titles and descriptions for animals on Facebook and in Google, taken from the write-up |
 | `animal-listings.php` | Keeps adopted animals off `/dogs/` and `/cats/`, and sorts Recent Adoptions by adoption date |
 | `main-menu.php` | Sets up the header's Main Menu, edited in **Appearance → Editor → Navigation** |
+| `news.php` | Takes categories off posts, so every published post shows in the news lists |

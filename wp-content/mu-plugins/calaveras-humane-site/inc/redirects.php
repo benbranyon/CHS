@@ -117,6 +117,7 @@ const REDIRECTS = array(
 	'/news-events/' => array(
 		'2018-year-review',
 		'category/news-events',
+		'category/uncategorized',
 		'news',
 		'our-40th-anniversary',
 	),

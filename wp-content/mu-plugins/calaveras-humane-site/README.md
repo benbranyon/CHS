@@ -39,3 +39,4 @@ Any `.php` file in `inc/` loads automatically.
 | `animal-blocks.php` | Blocks that show an animal's status, summary, details and contact box, with share buttons (`assets/animal-contact.js`) |
 | `animal-sharing.php` | Titles and descriptions for animals on Facebook and in Google, taken from the write-up |
 | `animal-listings.php` | Keeps adopted animals off `/dogs/` and `/cats/`, and sorts Recent Adoptions by adoption date |
+| `main-menu.php` | Sets up the header's Main Menu, edited in **Appearance → Editor → Navigation** |
